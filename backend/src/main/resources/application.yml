@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: high-speed-rail-ticket-platform
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/hsr_ticket?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false&rewriteBatchedStatements=true
+    username: root
+    password: "${DB_PASSWORD:123456}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 5
+      connection-timeout: 10000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.hsr.ticket.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    jdbc-type-for-null: NULL
+    default-statement-timeout: 30
+
+# 业务自定义配置
+hsr:
+  jwt:
+    secret: "${JWT_SECRET:aVeryLongSecretKeyForHighSpeedRailTicketPlatformCourseDesign2026}"
+    # 有效期（小时）
+    expire-hours: 24
+  order:
+    # 待支付订单超时（分钟）
+    pay-timeout-minutes: 15
+  ticket:
+    # 电子客票签名密钥
+    sign-secret: "${SIGN_SECRET:GATE-HMAC-SECRET-FOR-RAIL-TICKET-2026}"
+  pricing:
+    # 基础票价单价（元 / 公里）
+    base-price-per-km: 0.46
+  anti-brush:
+    # 同一个用户窗口期内允许的下单次数
+    order-limit: 10
+    window-seconds: 60
+
+logging:
+  level:
+    root: INFO
+    # 想看 MyBatis 的 SQL 日志时把 com.hsr.ticket 调成 DEBUG（日志量会很大）
+    com.hsr.ticket: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"

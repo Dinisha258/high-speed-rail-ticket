@@ -1,0 +1,28 @@
+# 构建产物
+backend/target/
+*.class
+*.jar
+
+# 前端依赖与构建
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 日志
+*.log
+backend-log.txt
+frontend-log.txt
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 本地环境（如需覆盖数据库密码等）
+.env
+# 课程任务书（含疑似密钥字符串，且非代码）
+高铁购票系统课程设计任务书.pdf
